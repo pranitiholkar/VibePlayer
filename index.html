@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VibePlayer - Personal Music Player</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🎵 <span>VibePlayer</span>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-title">MENU</p>
+
+            <button class="nav-item active" data-page="home">
+                🏠 <span>Home</span>
+            </button>
+
+            <button class="nav-item" data-page="all">
+                🎵 <span>All Songs</span>
+            </button>
+
+            <button class="nav-item" data-page="favorites">
+                ❤️ <span>Favorites</span>
+            </button>
+
+            <button class="nav-item" data-page="recent">
+                🕘 <span>Recently Played</span>
+            </button>
+
+        </nav>
+
+        <!-- PLAYLIST -->
+        <div class="sidebar-playlists">
+
+            <div class="playlist-heading">
+
+                <p class="nav-title">MY PLAYLISTS</p>
+
+                <button id="createPlaylistBtn" title="Create Playlist">
+                    +
+                </button>
+
+            </div>
+
+            <button class="nav-item" data-page="playlist">
+                📂 <span>My Playlist</span>
+            </button>
+
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="sidebar-bottom">
+
+            <button class="nav-item" id="settingsBtn">
+                ⚙️ <span>Settings</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="top-bar">
+
+            <div class="mobile-logo">
+                🎵 VibePlayer
+            </div>
+
+            <div class="search-box">
+                <span>🔍</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search songs or artists..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <button
+                id="themeBtn"
+                class="icon-button"
+                title="Change Theme"
+            >
+                🌙
+            </button>
+
+        </header>
+
+
+        <!-- HOME -->
+        <section id="homeSection" class="page-section">
+
+            <div class="welcome">
+
+                <p>WELCOME BACK 👋</p>
+
+                <h1>Find your vibe.</h1>
+
+                <span>
+                    Listen to your favorite music anytime.
+                </span>
+
+            </div>
+
+
+            <!-- FEATURED PLAYER -->
+            <section class="featured-player">
+
+                <div class="featured-info">
+
+                    <p class="small-label">
+                        NOW PLAYING
+                    </p>
+
+                    <h2 class="song-title">
+                        Song One
+                    </h2>
+
+                    <p class="artist">
+                        Artist One
+                    </p>
+
+                    <div class="featured-buttons">
+
+                        <button id="featuredPlayBtn">
+                            ▶ Play Now
+                        </button>
+
+                        <button
+                            id="featuredFavoriteBtn"
+                            title="Favorite"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="featured-cover">
+
+                    <img
+                        src="images/album1.jpg"
+                        alt="Album Cover"
+                        id="featuredAlbum"
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- HOME RECENT -->
+            <section class="content-section">
+
+                <div class="section-heading">
+
+                    <h2>Recently Played</h2>
+
+                    <button id="homeRecentBtn">
+                        See All
+                    </button>
+
+                </div>
+
+                <div
+                    id="recentSongs"
+                    class="song-cards"
+                ></div>
+
+            </section>
+
+
+            <!-- HOME ALL SONGS -->
+            <section class="content-section">
+
+                <div class="section-heading">
+
+                    <h2>All Songs</h2>
+
+                    <button id="homeAllSongsBtn">
+                        See All
+                    </button>
+
+                </div>
+
+                <div
+                    id="homeSongs"
+                    class="song-cards"
+                ></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ALL SONGS -->
+        <section
+            id="allSongsSection"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p>YOUR MUSIC 🎵</p>
+
+                    <h1>All Songs</h1>
+
+                </div>
+
+                <span id="songCount">
+                    0 Songs
+                </span>
+
+            </div>
+
+            <section class="content-section">
+
+                <div
+                    id="playlist"
+                    class="song-list"
+                ></div>
+
+                <p
+                    id="noResults"
+                    class="empty-message"
+                >
+                    No songs found.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- FAVORITES -->
+        <section
+            id="favoritesSection"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p>YOUR COLLECTION ❤️</p>
+
+                    <h1>Favorites</h1>
+
+                </div>
+
+                <span id="favoriteCount">
+                    0
+                </span>
+
+            </div>
+
+            <section class="content-section">
+
+                <div
+                    id="favoritesPlaylist"
+                    class="song-list"
+                ></div>
+
+                <p
+                    id="noFavorites"
+                    class="empty-message"
+                >
+                    You haven't added any favorites yet.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- RECENT -->
+        <section
+            id="recentSection"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p>YOUR HISTORY 🕘</p>
+
+                    <h1>Recently Played</h1>
+
+                </div>
+
+            </div>
+
+            <section class="content-section">
+
+                <div
+                    id="recentPageSongs"
+                    class="song-cards"
+                ></div>
+
+                <p
+                    id="noRecent"
+                    class="empty-message"
+                >
+                    No songs played yet.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- MY PLAYLIST -->
+        <section
+            id="myPlaylistSection"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p>YOUR MUSIC 📂</p>
+
+                    <h1>My Playlist</h1>
+
+                </div>
+
+                <span id="myPlaylistCount">
+                    0 Songs
+                </span>
+
+            </div>
+
+            <section class="content-section">
+
+                <div class="section-heading">
+
+                    <h2>📂 My Playlist</h2>
+
+                </div>
+
+                <div
+                    id="myPlaylist"
+                    class="song-list"
+                ></div>
+
+                <p
+                    id="emptyPlaylist"
+                    class="empty-message"
+                >
+                    Your playlist is empty.
+                    Add songs from All Songs.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section
+            id="settingsSection"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p>VIBEPLAYER ⚙️</p>
+
+                    <h1>Settings</h1>
+
+                </div>
+
+            </div>
+
+            <section class="content-section settings-card">
+
+                <h2>Player Settings</h2>
+
+                <p>
+                    Your music data is stored locally
+                    in your browser.
+                </p>
+
+                <button
+                    id="clearDataBtn"
+                    class="danger-btn"
+                >
+                    Clear Favorites & Playlist
+                </button>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM PLAYER -->
+    <footer class="bottom-player">
+
+        <div class="bottom-song">
+
+            <img
+                src="images/album1.jpg"
+                alt="Album Cover"
+                id="bottomAlbum"
+            >
+
+            <div>
+
+                <h3 class="song-title">
+                    Song One
+                </h3>
+
+                <p class="artist">
+                    Artist One
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="player-controls">
+
+            <div class="control-buttons">
+
+                <button id="shuffleBtn" title="Shuffle">
+                    🔀
+                </button>
+
+                <button id="previousBtn" title="Previous">
+                    ⏮
+                </button>
+
+                <button
+                    id="playBtn"
+                    class="main-play"
+                    title="Play"
+                >
+                    ▶
+                </button>
+
+                <button id="nextBtn" title="Next">
+                    ⏭
+                </button>
+
+                <button id="repeatBtn" title="Repeat">
+                    🔁
+                </button>
+
+            </div>
+
+            <div class="progress-container">
+
+                <span id="currentTime">
+                    0:00
+                </span>
+
+                <input
+                    type="range"
+                    id="progressBar"
+                    value="0"
+                    min="0"
+                    max="100"
+                >
+
+                <span id="duration">
+                    0:00
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="bottom-actions">
+
+            <button id="favoriteBtn" title="Favorite">
+                ♡
+            </button>
+
+            <button id="muteBtn" title="Mute">
+                🔊
+            </button>
+
+            <input
+                type="range"
+                id="volumeBar"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+            >
+
+        </div>
+
+    </footer>
+
+
+    <audio id="audioPlayer"></audio>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
